@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="README.md">简体中文</a> &nbsp;·&nbsp; <b>English</b>
-  &nbsp;&nbsp; / &nbsp;&nbsp;
-  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
-  <a href="#evaluation">Evaluation</a> &nbsp;·&nbsp;
+  <a href="README.md"><b>简体中文</b></a>
+  /
+  <a href="#architecture">Architecture</a> ·
+  <a href="#evaluation">Evaluation</a> ·
   <a href="#roadmap">Roadmap</a>
 </p>
 
@@ -14,11 +14,14 @@
 
 The focus is recovery after an interruption. The agent needs to distinguish past events from facts about the world that may have changed. It can then preserve valid progress and recheck the facts that affect its next decision.
 
-> **Project status**　This repository contains the system design and evaluation plan. The first milestone is a complete execution loop in [AI2-THOR](https://ai2thor.allenai.org/), from a natural language instruction to a verified outcome.
+> **Project status** &ensp; This repository contains the system design and evaluation plan. The first milestone is a complete execution loop in [AI2-THOR](https://ai2thor.allenai.org/), from a natural language instruction to a verified outcome.
 
 ## Architecture
 
-![The task automaton and world memory inform the agent policy. The agent calls tools, checks their outcomes and updates memory before the next decision.](docs/architecture.svg)
+<picture>
+  <source media="(max-width: 680px)" srcset="docs/architecture-mobile.svg">
+  <img src="docs/architecture.svg" width="100%" alt="The task automaton and world memory inform the agent policy. The agent calls tools, checks their outcomes and updates memory before the next decision.">
+</picture>
 
 - **Task memory** translates instructions into linear temporal logic over finite traces (LTLf) and compiles each specification into a deterministic finite automaton (DFA). The current state and paths to acceptance encode remaining obligations and alternatives.
 - **World memory** tracks individual objects, their locations and attributes, and the time and source of each observation. Conflicting observations remain available for inspection.

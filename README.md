@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <b>简体中文</b> &nbsp;·&nbsp; <a href="README.en.md">English</a>
-  &nbsp;&nbsp; / &nbsp;&nbsp;
-  <a href="#系统架构">系统架构</a> &nbsp;·&nbsp;
-  <a href="#评测设计">评测设计</a> &nbsp;·&nbsp;
+  <a href="README.en.md"><b>English</b></a>
+  &nbsp;/&nbsp;
+  <a href="#系统架构">系统架构</a> ·
+  <a href="#评测设计">评测设计</a> ·
   <a href="#开发路线">开发路线</a>
 </p>
 
@@ -18,7 +18,10 @@
 
 ## 系统架构
 
-![任务自动机与环境记忆为策略提供输入。策略调用感知、规划和操作工具，执行结果经核验后反馈给策略并更新记忆。](docs/architecture.svg)
+<picture>
+  <source media="(max-width: 680px)" srcset="docs/architecture-mobile.svg">
+  <img src="docs/architecture.svg" width="100%" alt="任务自动机与环境记忆为策略提供输入。策略调用感知、规划和操作工具，执行结果经核验后反馈给策略并更新记忆。">
+</picture>
 
 - **任务记忆**　将自然语言指令转为有限轨迹线性时序逻辑（LTLf）规范，编译为确定性有限自动机（DFA）。当前状态和后续可达的接受路径共同描述剩余要求与可选分支。
 - **环境记忆**　按物体实例记录位置、属性、观测时间和证据来源。新旧观测冲突时，保留相关记录供智能体复查。
